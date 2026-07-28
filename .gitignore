@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.pycache-ci/
+.coverage
+htmlcov/
+.venv/
+venv/
+build/
+dist/
+*.egg-info/
+.env
+*.db
+*.sqlite
+*.sqlite3
+*.log
+.DS_Store

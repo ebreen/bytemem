@@ -1,0 +1,3 @@
+name: bytemem
+version: 0.2.0
+description: "Local, bounded, Discord-DM-only shadow recall evaluator for Hermes. Never injects model context."

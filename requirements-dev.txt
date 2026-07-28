@@ -1,0 +1,3 @@
+# Runtime is standard-library only. This wheel supplies Hermes' test dependencies;
+# CI imports Hermes internals from the separately pinned source checkout.
+hermes-agent==0.18.2

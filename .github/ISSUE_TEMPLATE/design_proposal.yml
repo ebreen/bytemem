@@ -1,0 +1,35 @@
+name: Design proposal
+description: Propose a bounded change to ByteMem
+title: "proposal: "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What limitation are you trying to address?
+    validations:
+      required: true
+  - type: textarea
+    id: boundary
+    attributes:
+      label: Security and privacy boundary
+      description: Which invariants, persisted data, or lifecycle paths would change?
+    validations:
+      required: true
+  - type: textarea
+    id: design
+    attributes:
+      label: Proposed design
+      description: Include bounds, failure behavior, rollback, and tests.
+    validations:
+      required: true
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope check
+      options:
+        - label: I understand active recall requires a separate design and review, not a small feature toggle.
+          required: true
+        - label: This proposal does not include real credentials or private trial data.
+          required: true

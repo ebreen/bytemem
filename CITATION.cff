@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use ByteMem in research, please cite this software."
+title: "ByteMem: a shadow-only memory evaluator for Hermes Agent"
+type: software
+version: 0.2.0
+date-released: 2026-07-28
+license: MIT
+repository-code: "https://github.com/ebreen/bytemem"
+url: "https://github.com/ebreen/bytemem"
+authors:
+  - name: ByteMem contributors
+abstract: >-
+  ByteMem is a local, reversible shadow-memory provider for Hermes Agent.
+  It evaluates hypothetical SQLite/FTS5 recall over curated memory while
+  preventing retrieved candidates from entering model context.
+keywords:
+  - Hermes Agent
+  - agent memory
+  - shadow evaluation
+  - retrieval
+  - SQLite
+  - FTS5
