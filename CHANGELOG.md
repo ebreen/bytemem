@@ -4,6 +4,22 @@ All notable changes to ByteMem are documented here.
 
 The project follows semantic versioning while it remains a research preview.
 
+## [Unreleased]
+
+### Trial outcome
+
+- Completed the 14-day shadow review against the reviewed `0.2.0` runtime
+  snapshot.
+- Failed the keep gate: 2 errors, 2 dropped evaluations, p95 latency of
+  `106.965 ms` against a strict `<100.0 ms` limit, and a `0.0%` qualified
+  candidate rate.
+- Failed runtime safety because the generated `__pycache__` directory was
+  `0755` instead of the required `0700`.
+- Confirmed canonical memory stayed in sync, prospective context averaged
+  `1,743` characters, and no ByteMem context was injected.
+- Removed the evaluated installation with the default rollback, preserving
+  the local trial evidence. Active recall remains unavailable.
+
 ## [0.2.0] - 2026-07-28
 
 ### Added
