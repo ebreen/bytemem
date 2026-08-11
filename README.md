@@ -150,6 +150,30 @@ Exactly `100.0 ms` fails. Drop evidence is explicitly a lower bound. Corrupt non
 
 A passing report says: *candidate to keep in shadow and benchmark deliberately*. It does not say: *safe to inject into prompts*.
 
+## Verified trial result
+
+The 14-day shadow trial was reviewed on 2026-08-11 against the reviewed
+runtime snapshot at commit `30420a1bfc2eb73bf765524aef4815622a50de9f`.
+The trial **failed the keep gate and was removed** from the evaluated Hermes
+installation. No active recall was enabled, and no ByteMem context entered a
+model prompt.
+
+| Gate | Requirement | Observed | Result |
+|---|---:|---:|---|
+| Eligible queries | ≥20 | 22 | PASS |
+| Errors | 0 | 2 | FAIL |
+| Canonical memory | In sync | In sync | PASS |
+| Synchronous p95 latency | <100.0 ms | 106.965 ms | FAIL |
+| Qualified candidate rate | ≥70% | 0.0% | FAIL |
+| Average prospective context | <2,000 characters | 1,743 characters | PASS |
+| Runtime safety | Private managed paths | `__pycache__` directory was `0755` instead of `0700` | FAIL |
+
+The report also recorded two dropped evaluations and two canceled or
+unstarted evaluations. The default rollback deactivated ByteMem, removed its
+plugin, CLI, and review job, and preserved the local trial evidence. ByteMem
+must not be re-enabled without correcting the failed runtime-safety,
+reliability, latency, and retrieval-quality gates.
+
 ## Disable, uninstall, or purge
 
 The default uninstall restores the previous provider, removes only manifest-matching runtime files, and preserves the private database and trial evidence:
@@ -202,7 +226,7 @@ Those reviews were agent-assisted release gates, not a formal third-party securi
 
 ## Project status
 
-ByteMem `0.2.0` is an intentionally limited shadow trial. The next decision is evidence-driven: keep it in shadow, extend the trial, or remove it. Active recall would require a separate design, benchmark, threat review, and explicit opt-in.
+ByteMem `0.2.0` remains an intentionally limited research preview. Its 14-day shadow trial failed the keep gate and was removed from the evaluated Hermes installation. Active recall remains unavailable and would require a separate design, benchmark, threat review, and explicit opt-in.
 
 ## Contributing
 
